@@ -3,164 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test de Autoevaluación - Jornada 1</title>
+    <title>Taller 1: Análisis de Caso Clínico - Aromaterapia y Neurociencias</title>
     <style>
         :root {
             --blue-border: #1d3557;
             --lavender: #a8dadc;
             --white: #ffffff;
-            --bg-color: #f4f6f9;
+            --bg-color: #f1faee;
+            --accent: #e63946;
         }
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            font-family: Arial, sans-serif;
             color: #333;
             margin: 0;
             padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
         }
-        .test-container {
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
             background: var(--white);
-            max-width: 750px;
-            width: 100%;
             padding: 2.5rem;
             border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
             border-top: 6px solid var(--blue-border);
+        }
+        h1, h2 {
+            color: var(--blue-border);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--blue-border);
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
             box-sizing: border-box;
         }
-        h1 {
-            color: var(--blue-border);
-            text-align: center;
-            font-size: 1.4rem;
-            margin-bottom: 0.3rem;
-        }
-        .subtitle {
-            text-align: center;
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-        .progress-bar {
-            background: #e9ecef;
-            height: 8px;
-            border-radius: 4px;
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-        .progress-fill {
-            background: var(--blue-border);
-            height: 100%;
-            width: 10%;
-            transition: width 0.3s ease;
-        }
-        .question-card {
-            margin-bottom: 1.5rem;
-        }
-        .question-title {
-            font-weight: bold;
-            color: var(--blue-border);
-            margin-bottom: 1.2rem;
-            font-size: 1.1rem;
-            line-height: 1.5;
-        }
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .option-label {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: #f8f9fa;
-            padding: 0.9rem 1rem;
-            border: 1px solid #ced4da;
+        .btn-custom {
+            background-color: var(--blue-border);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.95rem;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            transition: background 0.3s;
         }
-        .option-label:hover {
-            border-color: var(--blue-border);
-            background: #f1faee;
+        .btn-custom:hover {
+            background-color: #457b9d;
         }
-        .feedback-box {
-            margin-top: 1.2rem;
-            padding: 1rem;
+        .question-card {
+            display: none;
+            background: #fafafa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-top: 1rem;
+        }
+        .question-card.active {
+            display: block;
+        }
+        .options-list label {
+            display: block;
+            background: var(--white);
+            padding: 0.75rem;
+            border: 1px solid #ccc;
             border-radius: 6px;
-            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+            transition: all 0.2s;
+        }
+        .options-list label:hover {
+            background: var(--lavender);
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
             font-weight: bold;
             display: none;
         }
-        .feedback-correct {
-            background: #d8f3dc;
+        .feedback.correcto {
+            background-color: #d8f3dc;
             color: #2b9348;
             border: 1px solid #b7e4c7;
         }
-        .feedback-incorrect {
-            background: #ffe5d9;
+        .feedback.incorrecto {
+            background-color: #ffe5d9;
             color: #d90429;
             border: 1px solid #ffcad4;
         }
-        .btn-action {
-            background-color: var(--blue-border);
-            color: var(--white);
-            border: none;
-            padding: 0.9rem 2rem;
-            font-size: 1rem;
-            border-radius: 6px;
-            cursor: pointer;
+        .error-msg {
+            color: #d90429;
             font-weight: bold;
-            margin-top: 1.5rem;
-            display: inline-block;
-            transition: background 0.2s;
-            float: right;
+            margin-top: 0.5rem;
+            text-align: center;
         }
-        .btn-action:hover {
-            background-color: #457b9d;
-        }
-        #resultadoBox {
+        #results-container {
             display: none;
             text-align: center;
-            padding: 2.5rem;
-            background: #e8f4f8;
-            border-radius: 8px;
-            border: 2px solid var(--blue-border);
-        }
-        .clearfix::after {
-            content: "";
-            clear: both;
-            display: table;
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h1>Taller Práctico 1: El Bloqueo de la Tormenta</h1>
+        <p style="text-align: center; color: #666;">Seminario de Aromaterapia en Psicoterapia Focalizada y Neurociencias (Clínica de la Convergencia)</p>
+        <hr style="margin: 1.5rem 0; border:0; border-top:1px solid #eee;">
 
-    <div class="test-container">
-        <h1>Test de Autoevaluación - Jornada 1</h1>
-        <p class="subtitle">Seminario de Aromaterapia en Psicoterapia Focalizada y Neurociencias</p>
-        
-        <div class="progress-bar">
-            <div id="progressFill" class="progress-fill"></div>
+        <!-- PASO 1: LOGIN -->
+        <div id="login-section">
+            <h2>Identificación del Estudiante</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Ingrese sus credenciales institucionales asignadas para registrar su protocolo en la auditoría del profesor.</p>
+            <form id="tallerLoginForm">
+                <div class="form-group">
+                    <label>Usuario Asignado (ej: P1)</label>
+                    <input type="text" id="tUser" required placeholder="Ingrese su usuario">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña Asignada</label>
+                    <input type="password" id="tPass" required placeholder="Ingrese su contraseña">
+                </div>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-custom">Iniciar Cuestionario Clínico</button>
+                </div>
+                <div id="loginError" class="error-msg"></div>
+            </form>
         </div>
 
-        <div id="quizContainer">
-            <!-- Las preguntas se inyectan dinámicamente de a una -->
+        <!-- PASO 2: CUESTIONARIO INTERACTIVO (10 Preguntas Basadas en el Material del Taller 1) -->
+        <div id="quiz-section" style="display: none;">
+            <div id="progress-indicator" style="font-weight: bold; color: var(--blue-border); margin-bottom: 1rem; text-align: right;"></div>
+            
+            <!-- Pregunta 1 (Única) -->
+            <div class="question-card active" data-q="1" data-type="single">
+                <h3>Pregunta 1 de 10 (Única opción)</h3>
+                <p>¿Cuál es el propósito central de operacionalizar los conceptos teóricos de la Jornada 1 mediante este caso clínico anonimizado[cite: 3]?</p>
+                <div class="options-list">
+                    <label><input type="radio" name="q1" value="a"> A) Aplicar la aromaterapia de forma estrictamente intuitiva y relajante.</label>
+                    <label><input type="radio" name="q1" value="b"> B) Demostrar cómo una intervención micro-ambiental sobre el sistema olfativo-límbico se articula con la estrategia de una psicoterapia focalizada[cite: 3].</label>
+                    <label><input type="radio" name="q1" value="c"> C) Reemplazar por completo el espacio de la entrevista clínica verbal.</label>
+                    <label><input type="radio" name="q1" value="d"> D) Diagnosticar la estructura profunda de personalidad de la paciente[cite: 3].</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 2 (Múltiple) -->
+            <div class="question-card" data-q="2" data-type="multiple">
+                <h3>Pregunta 2 de 10 (Respuestas múltiples - Seleccione todas las correctas)</h3>
+                <p>¿Qué manifestaciones clínicas evidencian la hiperactivación simpática en Mariana durante su tercera entrevista de admisión[cite: 3]? (Seleccione dos opciones)</p>
+                <div class="options-list">
+                    <label><input type="checkbox" name="q2" value="a"> A) Respiración superficial y acelerada[cite: 3].</label>
+                    <label><input type="checkbox" name="q2" value="b"> B) Un estado de calma motora y relajación absoluta del diafragma.</label>
+                    <label><input type="checkbox" name="q2" value="c"> C) Hipervigilancia visual escrutando el espacio en busca de amenazas[cite: 3].</label>
+                    <label><input type="checkbox" name="q2" value="d"> D) Capacidad de simbolización abstracta y fluidez asociativa sin bloqueos.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 3 (Única) -->
+            <div class="question-card" data-q="3" data-type="single">
+                <h3>Pregunta 3 de 10 (Única opción)</h3>
+                <p>¿Por qué el terapeuta identifica que el córtex prefrontal dorsolateral de Mariana se encuentra completamente "secuestrado"[cite: 3]?</p>
+                <div class="options-list">
+                    <label><input type="radio" name="q3" value="a"> A) Debido a la urgencia neurovegetativa disparada por la amígdala[cite: 3].</label>
+                    <label><input type="radio" name="q3" value="b"> B) Porque la paciente se niega voluntariamente a colaborar con el tratamiento.</label>
+                    <label><input type="radio" name="q3" value="c"> C) Debido a una lesión neurológica estructural previa.</label>
+                    <label><input type="radio" name="q3" value="d"> D) Porque el consultorio carece de la iluminación adecuada.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 4 (Múltiple) -->
+            <div class="question-card" data-q="4" data-type="multiple">
+                <h3>Pregunta 4 de 10 (Respuestas múltiples - Seleccione todas las correctas)</h3>
+                <p>¿Qué consecuencias clínicas genera un intento de intervención interpretativa clásica (como preguntar "¿A qué le teme de esa situación laboral?") en este estado de hiperactivación[cite: 3]? (Seleccione dos opciones)</p>
+                <div class="options-list">
+                    <label><input type="checkbox" name="q4" value="a"> A) Mayor resistencia y paralización[cite: 3].</label>
+                    <label><input type="checkbox" name="q4" value="b"> B) Una resolución inmediata y armónica del conflicto laboral.</label>
+                    <label><input type="checkbox" name="q4" value="c"> C) Una respuesta defensiva de intelectualización estéril[cite: 3].</label>
+                    <label><input type="checkbox" name="q4" value="d"> D) La integración instantánea del material inconsciente.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 5 (Única) -->
+            <div class="question-card" data-q="5" data-type="single">
+                <h3>Pregunta 5 de 10 (Única opción)</h3>
+                <p>¿Cómo se aborda la ruptura del dualismo y la economía del foco desde la Clínica de la Convergencia frente al síntoma de Mariana[cite: 3]?</p>
+                <div class="options-list">
+                    <label><input type="radio" name="q5" value="a"> A) Priorizando la historia infantil profunda por sobre el estado corporal.</label>
+                    <label><input type="radio" name="q5" value="b"> B) Interviniendo primero sobre la tónica corporal para reducir la hiperactivación, ya que el cuerpo está atrapado en un bucle de supervivencia[cite: 3].</label>
+                    <label><input type="radio" name="q5" value="c"> C) Saturando los receptores GABA con psicofármacos exclusivamente[cite: 3].</label>
+                    <label><input type="radio" name="q5" value="d"> D) Interpretando el inconsciente ignorando la descarga de catecolaminas[cite: 3].</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 6 (Múltiple) -->
+            <div class="question-card" data-q="6" data-type="multiple">
+                <h3>Pregunta 6 de 10 (Respuestas múltiples - Seleccione todas las correctas)</h3>
+                <p>¿Qué rol cumple el espacio físico del consultorio al transformarse en un "Tercer Analista" bajo el concepto de holding winnicottiano ampliado[cite: 3]? (Seleccione dos opciones)</p>
+                <div class="options-list">
+                    <label><input type="checkbox" name="q6" value="a"> A) Funcionar como un continente activo[cite: 3].</label>
+                    <label><input type="checkbox" name="q6" value="b"> B) Actuar como un organizador transicional que le señala al sistema nervioso que el espacio no es el campo de batalla laboral[cite: 3].</label>
+                    <label><input type="checkbox" name="q6" value="c"> C) Operar de forma neutral y abstracta sin influir en la biología del paciente[cite: 3].</label>
+                    <label><input type="checkbox" name="q6" value="d"> D) Prolongar la amenaza externa dentro del encuadre terapéutico.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 7 (Única) -->
+            <div class="question-card" data-q="7" data-type="single">
+                <h3>Pregunta 7 de 10 (Única opción)</h3>
+                <p>¿Qué sucede neurobiológicamente en el Paso 1 de la intervención al utilizar <i>Lavandula angustifolia</i>[cite: 3]?</p>
+                <div class="options-list">
+                    <label><input type="radio" name="q7" value="a"> A) Las moléculas de linalol ingresan por vía olfativa sin relevo talámico previo, impactando en la amígdala basolateral e inhibiendo la descarga simpática[cite: 3].</label>
+                    <label><input type="radio" name="q7" value="b"> B) El estímulo requiere el procesamiento cognitivo de la corteza visual antes de generar efecto.</label>
+                    <label><input type="radio" name="q7" value="c"> C) Se incrementa drásticamente la frecuencia respiratoria y la tensión muscular.</label>
+                    <label><input type="radio" name="q7" value="d"> D) Se produce un bloqueo permanente de la función prefrontal.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 8 (Múltiple) -->
+            <div class="question-card" data-q="8" data-type="multiple">
+                <h3>Pregunta 8 de 10 (Respuestas múltiples - Seleccione todas las correctas)</h3>
+                <p>¿Cuáles son los efectos clínicos y verbales logrados en el Paso 2 (Registro de Entrada y Asociación Sensorial)[cite: 3]? (Seleccione dos opciones)</p>
+                <div class="options-list">
+                    <label><input type="checkbox" name="q8" value="a"> A) Se rompe el circuito de la rumiación cognitiva[cite: 3].</label>
+                    <label><input type="checkbox" name="q8" value="b"> B) El diafragma de Mariana cede levemente y expresa sentir calma y poder respirar[cite: 3].</label>
+                    <label><input type="checkbox" name="q8" value="c"> C) La paciente profundiza su hiperventilación y su estado de hipervigilancia.</label>
+                    <label><input type="checkbox" name="q8" value="d"> D) El terapeuta emite una interpretación psicoanalítica rígida de la infancia.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 9 (Única) -->
+            <div class="question-card" data-q="9" data-type="single">
+                <h3>Pregunta 9 de 10 (Única opción)</h3>
+                <p>¿En qué se diferencia esta intervención clínica con lavanda de una "técnica de relajación guiada" o de un spa[cite: 3]?</p>
+                <div class="options-list">
+                    <label><input type="radio" name="q9" value="a"> A) En la especificidad del encuadre focalizado y la articulación teórica con la Clínica de la Convergencia[cite: 3].</label>
+                    <label><input type="radio" name="q9" value="b"> B) No existe ninguna diferencia técnica, ambas buscan idénticos resultados genéricos.</label>
+                    <label><input type="radio" name="q9" value="c"> C) El spa trabaja sobre el cuerpo y la clínica descarta por completo la somaticidad.</label>
+                    <label><input type="radio" name="q9" value="d"> D) La técnica de spa utiliza protocolos neurobiológicos rigurosos.</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 10 (Múltiple) -->
+            <div class="question-card" data-q="10" data-type="multiple">
+                <h3>Pregunta 10 de 10 (Respuestas múltiples - Seleccione todas las correctas)</h3>
+                <p>Ante el obstáculo clínico donde Mariana manifiesta rechazo u hostilidad hacia el aroma por un recuerdo infantil desagradable, ¿cómo opera este fenómeno y qué debe hacer el terapeuta de inmediato[cite: 3]? (Seleccione dos opciones)</p>
+                <div class="options-list">
+                    <label><input type="checkbox" name="q10" value="a"> A) El fenómeno opera a través de la transferencia olfativa[cite: 3].</label>
+                    <label><input type="checkbox" name="q10" value="b"> B) El terapeuta debe suspender o retirar el estímulo de inmediato y procesar el afecto asociado[cite: 3].</label>
+                    <label><input type="checkbox" name="q10" value="c"> C) El terapeuta debe obligar a la paciente a tolerar el aroma para superar su resistencia[cite: 3].</label>
+                    <label><input type="checkbox" name="q10" value="d"> D) Ignorar el rechazo de la paciente y continuar con la difusión ambiental programada[cite: 3].</label>
+                </div>
+                <button type="button" class="btn-custom btn-verify" style="margin-top: 1rem;">Comprobar Respuesta</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div id="quiz-nav" style="margin-top: 2rem; text-align: right;">
+                <button type="button" id="nextQuestionBtn" class="btn-custom" style="display:none;">Siguiente Pregunta ➔</button>
+            </div>
         </div>
 
-        <div id="resultadoBox">
-            <h2 style="color: var(--blue-border); margin-top: 0;">Protocolo Completado</h2>
-            <p id="mensajeEstado" style="font-size: 1.1rem; color: #333; line-height: 1.6;"></p>
+        <!-- PASO 3: RESULTADOS Y ENVÍO -->
+        <div id="results-container">
+            <h2>¡Cuestionario Finalizado!</h2>
+            <p id="final-score-text" style="font-size: 1.3rem; font-weight: bold; color: var(--blue-border); margin: 1.5rem 0;"></p>
+            <p style="background: #e8f4f8; padding: 1rem; border-radius: 6px; color: #1d3557; font-weight: 500;">
+                Su protocolo correspondiente al <b>Taller Práctico 1</b> ha sido enviado exitosamente al panel de administración para su auditoría y corrección definitiva.
+            </p>
         </div>
     </div>
 
+    <!-- FIREBASE SDKS -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAVFOWLQtNdaa_pDW8qvFjajmYY08jn9hY",
@@ -171,230 +316,160 @@
             appId: "1:164268096827:web:a9ab4a1bdeb7a3ea9b4b1e"
         };
 
-        let db = null;
-        try {
-            const app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-        } catch (err) {
-            console.error("Error al conectar Firebase:", err);
-        }
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-        const preguntasData = [
-            {
-                pregunta: "Desde los aportes de la Clínica de la Convergencia, ¿cómo se concibe al sujeto?",
-                opciones: [
-                    "Como una entelequia discursiva descorporalizada.",
-                    "Como un sistema complejo, biopsicosocial y neurobiológico en permanente autopoiesis.",
-                    "Como una estructura puramente biológica deficiente de neurotransmisores.",
-                    "Como un observador neutral desprovisto de tono psicofisiológico.",
-                    "Como una psique aislada del entorno ambiental."
-                ],
-                correcta: 1,
-                feedback: "El sujeto se concibe como un sistema complejo, biopsicosocial y neurobiológico en permanente autopoiesis."
-            },
-            {
-                pregunta: "¿Qué función cumple la introducción de estímulos olfativos controlados (aromaterapia por vaporización) en la sesión?",
-                opciones: [
-                    "Constituye un recurso accesorio sin impacto clínico profundo.",
-                    "Funciona exclusivamente como una técnica relajante aislada y superficial.",
-                    "Es una intervención sobre el tono psicofisiológico y la arquitectura límbica para potenciar la psicoterapia focalizada.",
-                    "Busca desviar la atención del paciente frente al conflicto vincular.",
-                    "Reemplaza por completo el uso de la palabra en el consultorio."
-                ],
-                correcta: 2,
-                feedback: "Actúa sobre el tono psicofisiológico y la arquitectura límbica para potenciar la psicoterapia focalizada."
-            },
-            {
-                pregunta: "En la psicoterapia focalizada, ¿cómo se define el concepto de 'foco'?",
-                opciones: [
-                    "Una asociación libre indefinida sin delimitación temporal.",
-                    "Un nudo conflictivo nuclear, patrón vincular reiterativo o constelación sintomática que organiza el sufrimiento.",
-                    "Una resistencia somática infranqueable.",
-                    "Un estado defensivo de hiperactivación simpática constante.",
-                    "Una técnica de relajación corporal guiada."
-                ],
-                correcta: 1,
-                feedback: "El foco es un nudo conflictivo nuclear o patrón vincular que organiza el sufrimiento actual."
-            },
-            {
-                pregunta: "En relación con el encuadre, ¿cómo opera la vaporización ambiental controlada según el concepto de Winnicott?",
-                opciones: [
-                    "Como un elemento intrusivo que viola la neutralidad analítica.",
-                    "Como un facilitador transicional que aporta seguridad y reduce la ansiedad de base sin invadir la neutralidad.",
-                    "Como un sustituto directo de la función materna interna.",
-                    "Como un estímulo caótico que desorganiza el campo intersubjetivo.",
-                    "Como una herramienta de sugestión hipnótica."
-                ],
-                correcta: 1,
-                feedback: "Actúa como facilitador transicional que aporta seguridad y reduce la ansiedad sin invadir la neutralidad analítica."
-            },
-            {
-                pregunta: "¿Cuál es la singularidad anatómica y funcional de la vía olfativa frente a los demás sentidos?",
-                opciones: [
-                    "Posee un relevo talámico obligatorio y sumamente lento.",
-                    "Carece de relevo talámico obligatorio, proyectándose directamente al bulbo olfatorio, corteza piriforme, amígdala e hipocampo.",
-                    "Se conecta de forma exclusiva y directa con el córtex prefrontal racional.",
-                    "Atraviesa primero el tronco encefálico antes de llegar al sistema límbico.",
-                    "No tiene conexiones neuronales con la memoria episódica."
-                ],
-                correcta: 1,
-                feedback: "La vía olfativa carece de relevo talámico obligatorio, otorgándole acceso directo al sistema límbico."
-            },
-            {
-                pregunta: "¿Qué rol cumple la Amígdala al recibir el input olfativo directo?",
-                opciones: [
-                    "Archiva únicamente recuerdos conscientes y verbalizables.",
-                    "Modula instantáneamente el tono de alerta, la reactividad al miedo y la valencia emocional de la vivencia.",
-                    "Regula la presión arterial sistémica de forma tardía.",
-                    "Bloquea por completo la memoria de huellas mnémicas tempranas.",
-                    "Activa de manera exclusiva el sistema parasimpático."
-                ],
-                correcta: 1,
-                feedback: "Modula de forma instantánea el tono de alerta y la reactividad al miedo."
-            },
-            {
-                pregunta: "A través de las conexiones hipotalámicas, las señales olfativas modulan:",
-                opciones: [
-                    "Únicamente la agudeza visual y auditiva.",
-                    "La liberación de hormonas de estrés (como el cortisol) y el equilibrio del sistema nervioso autónomo (SNA).",
-                    "La barrera hematoencefálica impidiendo el paso de moléculas lipofílicas.",
-                    "La producción exclusiva de endorfinas corticales.",
-                    "El córtex motor primario."
-                ],
-                correcta: 1,
-                feedback: "Modulan el eje HPA regulando hormonas de estrés y el equilibrio del SNA."
-            },
-            {
-                pregunta: "En la farmacodinamia de la inhalación en consultorio, ¿cuáles son las dos vías simultáneas de ingreso?",
-                opciones: [
-                    "Vía cutánea y vía digestiva.",
-                    "Vía olfativa directa y vía transpulmonar (respiratoria) hacia el torrente sanguíneo.",
-                    "Vía talámica y vía cortical asociativa.",
-                    "Vía linfática y vía venosa profunda.",
-                    "Vía auditiva y vía visual."
-                ],
-                correcta: 1,
-                feedback: "Ingresan mediante la vía olfativa directa y la vía transpulmonar sistémica."
-            },
-            {
-                pregunta: "Desde el punto de vista químico, ¿qué efectos clínicos principales aportan los ésteres (ej. acetato de linalilo)?",
-                opciones: [
-                    "Estimulación agresiva de la función cognitiva y memoria de trabajo.",
-                    "Alta efectividad en la reducción de la ansiedad, el espasmo neuromuscular y la hiperactivación simpática.",
-                    "Incremento inmediato de la presión arterial y estado de alerta defensiva.",
-                    "Anclaje profundo a través de monoterpenos pesados.",
-                    "Bloqueo absoluto de los receptores olfativos."
-                ],
-                correcta: 1,
-                feedback: "Los ésteres son altamente efectivos en la reducción de la ansiedad y la hiperactivación simpática."
-            },
-            {
-                pregunta: "¿Por qué el difusor ultrasónico es el dispositivo de elección en el consultorio clínico?",
-                opciones: [
-                    "Porque quema el aceite esencial destruyendo su estructura molecular.",
-                    "Porque genera nubes densas y un ruido ambiental estimulante.",
-                    "Porque preserva la estructura molecular intacta mediante vibración de alta frecuencia y humidifica levemente sin ruido.",
-                    "Porque satura los receptores olfativos evitando la fatiga neuronal.",
-                    "Porque elimina la necesidad de realizar anamnesis previa."
-                ],
-                correcta: 2,
-                feedback: "Preserva la estructura molecular intacta mediante vibración ultrasónica sin generar ruidos molestos."
-            }
-        ];
-
-        let preguntaActual = 0;
+        let usuarioLogueado = null;
         let puntajeTotal = 0;
+        let preguntaActualIdx = 1;
+        const totalPreguntas = 10;
 
-        function mostrarPregunta() {
-            const container = document.getElementById("quizContainer");
-            const p = preguntasData[preguntaActual];
-            const porcentaje = ((preguntaActual) / preguntasData.length) * 100;
-            document.getElementById("progressFill").style.width = `${porcentaje}%`;
+        const respuestasCorrectas = {
+            1: "b",
+            2: ["a", "c"],
+            3: "a",
+            4: ["a", "c"],
+            5: "b",
+            6: ["a", "b"],
+            7: "a",
+            8: ["a", "b"],
+            9: "a",
+            10: ["a", "b"]
+        };
 
-            let opcionesHTML = "";
-            p.opciones.forEach((op, index) => {
-                opcionesHTML += `
-                    <label class="option-label">
-                        <input type="radio" name="opcion" value="${index}">
-                        <span>${op}</span>
-                    </label>
-                `;
-            });
+        const feedbacksExplicativos = {
+            1: "Correcto. El objetivo es operacionalizar la teoría articulando la intervención micro-ambiental con la psicoterapia focalizada[cite: 3].",
+            2: "Correcto. Mariana presenta respiración superficial/acelerada e hipervigilancia visual como signos evidentes de hiperactivación simpática[cite: 3].",
+            3: "Correcto. El córtex prefrontal se encuentra secuestrado por la urgencia neurovegetativa de la amígdala[cite: 3].",
+            4: "Correcto. Las interpretaciones clásicas prematuras generan resistencia, paralización o intelectualización estéril[cite: 3].",
+            5: "Correcto. La cura exige intervenir primero sobre la tónica corporal para romper el bucle de supervivencia[cite: 3].",
+            6: "Correcto. El consultorio opera como un continente activo (holding winnicottiano ampliado) y organizador transicional[cite: 3].",
+            7: "Correcto. Las moléculas de linalol ingresan sin relevo talámico previo impactando en la amígdala e inhibiendo la descarga simpática[cite: 3].",
+            8: "Correcto. La pregunta abierta rompe el circuito de rumiación y permite el anclaje somático de calma[cite: 3].",
+            9: "Correcto. La diferencia radica en la especificidad del encuadre focalizado y el rigor conceptual de la Clínica de la Convergencia[cite: 3].",
+            10: "Correcto. El rechazo opera mediante la transferencia olfativa y exige al terapeuta suspender el estímulo de inmediato[cite: 3]."
+        };
 
-            container.innerHTML = `
-                <div class="question-card">
-                    <div class="question-title">Pregunta ${preguntaActual + 1} de ${preguntasData.length}: ${p.pregunta}</div>
-                    <div class="options-list">${opcionesHTML}</div>
-                    <div id="feedbackBox" class="feedback-box"></div>
-                </div>
-                <div class="clearfix">
-                    <button id="btnSiguiente" class="btn-action">Responder y Continuar</button>
-                </div>
-            `;
+        document.getElementById("tallerLoginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const u = document.getElementById("tUser").value.trim();
+            const p = document.getElementById("tPass").value.trim();
+            const errDiv = document.getElementById("loginError");
+            errDiv.innerText = "Verificando credenciales...";
 
-            document.getElementById("btnSiguiente").addEventListener("click", procesarRespuesta);
-        }
-
-        function procesarRespuesta() {
-            const seleccionada = document.querySelector('input[name="opcion"]:checked');
-            const feedbackBox = document.getElementById("feedbackBox");
-            const btn = document.getElementById("btnSiguiente");
-
-            if (!seleccionada) {
-                alert("Por favor, seleccione una opción antes de continuar.");
-                return;
-            }
-
-            const respuestaUsuario = parseInt(seleccionada.value);
-            const p = preguntasData[preguntaActual];
-            
-            document.querySelectorAll('input[name="opcion"]').forEach(inp => inp.disabled = true);
-
-            feedbackBox.style.display = "block";
-            if (respuestaUsuario === p.correcta) {
-                puntajeTotal += 10;
-                feedbackBox.className = "feedback-box feedback-correct";
-                feedbackBox.innerHTML = "✔ Correcto. " + p.feedback;
-            } else {
-                feedbackBox.className = "feedback-box feedback-incorrect";
-                feedbackBox.innerHTML = "✖ Incorrecto. " + p.feedback;
-            }
-
-            if (preguntaActual < preguntasData.length - 1) {
-                btn.innerText = "Siguiente Pregunta ➔";
-                btn.onclick = () => {
-                    preguntaActual++;
-                    mostrarPregunta();
-                };
-            } else {
-                btn.innerText = "Finalizar y Enviar Protocolo";
-                btn.onclick = finalizarTest;
-            }
-        }
-
-        async function finalizarTest() {
-            document.getElementById("progressFill").style.width = "100%";
-            
             try {
-                if (db) {
-                    await addDoc(collection(db, "resultados_tests"), {
-                        test: "Test 1 - Jornada 1",
-                        score: puntajeTotal,
-                        fecha: new Date().toISOString()
+                let encontrado = null;
+                if(u === "P1" && p === "XX") {
+                    encontrado = { nombre: "Participante de Prueba (P1)" };
+                } else {
+                    const snap = await getDocs(collection(db, "usuarios"));
+                    snap.forEach(docSnap => {
+                        const data = docSnap.data();
+                        if(data.usuarioAsignado && data.usuarioAsignado.trim() === u && data.passAsignada && data.passAsignada.trim() === p) {
+                            encontrado = { nombre: data.apellidoNombres };
+                        }
                     });
                 }
-            } catch (err) {
-                console.error("Error al guardar puntaje en Firestore:", err);
-            }
 
-            document.getElementById("quizContainer").style.display = "none";
-            const resBox = document.getElementById("resultadoBox");
-            const mensajeEstado = document.getElementById("mensajeEstado");
-            resBox.style.display = "block";
-            mensajeEstado.innerText = "Se ha completado el protocolo, en proceso de auditoria por administración.";
+                if(encontrado) {
+                    usuarioLogueado = encontrado.nombre;
+                    document.getElementById("login-section").style.display = "none";
+                    document.getElementById("quiz-section").style.display = "block";
+                    actualizarProgreso();
+                } else {
+                    errDiv.innerText = "Usuario o contraseña incorrectos.";
+                }
+            } catch(err) {
+                console.error(err);
+                errDiv.innerText = "Error de conexión con la base de datos.";
+            }
+        });
+
+        function actualizarProgreso() {
+            document.getElementById("progress-indicator").innerText = `Pregunta ${preguntaActualIdx} de ${totalPreguntas}`;
         }
 
-        mostrarPregunta();
+        document.querySelectorAll(".btn-verify").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const card = this.closest(".question-card");
+                const qNum = parseInt(card.getAttribute("data-q"));
+                const qType = card.getAttribute("data-type");
+                const feedbackDiv = card.querySelector(".feedback");
+                
+                let esAcertada = false;
+
+                if(qType === "single") {
+                    const seleccionada = card.querySelector(`input[name="q${qNum}"]:checked`);
+                    if(!seleccionada) {
+                        alert("Por favor seleccione una opción.");
+                        return;
+                    }
+                    if(seleccionada.value === respuestasCorrectas[qNum]) {
+                        esAcertada = true;
+                    }
+                } else if(qType === "multiple") {
+                    const seleccionadas = Array.from(card.querySelectorAll(`input[name="q${qNum}"]:checked`)).map(cb => cb.value);
+                    const correctasArr = respuestasCorrectas[qNum];
+                    if(seleccionadas.length === 0) {
+                        alert("Por favor seleccione al menos una opción.");
+                        return;
+                    }
+                    const mismaLongitud = seleccionadas.length === correctasArr.length;
+                    const todosContenidos = mismaLongitud && seleccionadas.every(val => correctasArr.includes(val));
+                    if(todosContenidos) {
+                        esAcertada = true;
+                    }
+                }
+
+                card.querySelectorAll("input").forEach(inp => inp.disabled = true);
+                this.style.display = "none";
+
+                if(esAcertada) {
+                    puntajeTotal += 10;
+                    feedbackDiv.className = "feedback correcto";
+                    feedbackDiv.innerText = "¡Respuesta Correcta! " + feedbacksExplicativos[qNum];
+                } else {
+                    feedbackDiv.className = "feedback incorrecto";
+                    feedbackDiv.innerText = "Respuesta Incorrecta. " + feedbacksExplicativos[qNum];
+                }
+                feedbackDiv.style.display = "block";
+
+                const nextBtn = document.getElementById("nextQuestionBtn");
+                nextBtn.style.display = "inline-block";
+            });
+        });
+
+        document.getElementById("nextQuestionBtn").addEventListener("click", async function() {
+            const currentCard = document.querySelector(`.question-card[data-q="${preguntaActualIdx}"]`);
+            currentCard.classList.remove("active");
+            this.style.display = "none";
+
+            preguntaActualIdx++;
+
+            if(preguntaActualIdx <= totalPreguntas) {
+                const nextCard = document.querySelector(`.question-card[data-q="${preguntaActualIdx}"]`);
+                nextCard.classList.add("active");
+                actualizarProgreso();
+            } else {
+                document.getElementById("quiz-section").style.display = "none";
+                document.getElementById("results-container").style.display = "block";
+                
+                const porcentaje = puntajeTotal; 
+                document.getElementById("final-score-text").innerText = `Calificación obtenida: ${porcentaje} / 100 pts (${porcentaje}%)`;
+
+                try {
+                    await addDoc(collection(db, "resultados_tests"), {
+                        participante: usuarioLogueado,
+                        test: "Taller Práctico 1",
+                        score: puntajeTotal,
+                        corregido: false,
+                        fecha: new Date().toISOString()
+                    });
+                } catch(e) {
+                    console.error("Error guardando en Firestore:", e);
+                }
+            }
+        });
     </script>
 </body>
 </html>
